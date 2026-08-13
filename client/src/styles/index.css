@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+  DevSpace AI — Design Tokens
+  -----------------------------------------------------------------
+  Palette: graphite base (near-black, blue-cast, like an editor canvas)
+  Primary accent: circuit teal — used for interactive/brand moments
+  Secondary accent: ember — used sparingly for AI features & alerts
+  Type: Space Grotesk (display) + Inter (body/UI) + JetBrains Mono (code/data)
+*/
+
+:root {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f5;
+  --color-border: #dde2e8;
+  --color-text: #12181f;
+  --color-text-muted: #5b6672;
+
+  --color-primary: #0f9d94;
+  --color-primary-hover: #0c8079;
+  --color-primary-soft: #e3f6f4;
+
+  --color-accent: #ff6b4a;
+  --color-accent-soft: #ffe9e2;
+
+  --color-success: #1b9e5a;
+  --color-warning: #c98a12;
+  --color-danger: #d64545;
+
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+.dark {
+  --color-bg: #0b0f14;
+  --color-surface: #12181f;
+  --color-surface-alt: #1a222b;
+  --color-border: #263140;
+  --color-text: #eef2f6;
+  --color-text-muted: #8b97a5;
+
+  --color-primary: #17c3b2;
+  --color-primary-hover: #2ad9c7;
+  --color-primary-soft: #0f2b28;
+
+  --color-accent: #ff8064;
+  --color-accent-soft: #2b1712;
+
+  --color-success: #3ecf8e;
+  --color-warning: #e0aa3e;
+  --color-danger: #ef6767;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

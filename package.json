@@ -1,0 +1,16 @@
+{
+  "name": "devspace-ai",
+  "version": "1.0.0",
+  "description": "DevSpace AI — Full-stack launcher (server + client)",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names \"SERVER,CLIENT\" --prefix-colors \"cyan,magenta\" \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "start": "concurrently --names \"SERVER,CLIENT\" --prefix-colors \"cyan,magenta\" \"cd server && npm start\" \"cd client && npm run dev\"",
+    "install:all": "cd server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
